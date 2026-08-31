@@ -54,65 +54,174 @@ class GameManager {
         }
     }
     
-    showRewardLetter(title, message, gameType) {
-        // Create reward modal
-        const rewardModal = document.createElement('div');
-        rewardModal.className = 'reward-modal';
-        rewardModal.style.position = 'fixed';
-        rewardModal.style.top = '0';
-        rewardModal.style.left = '0';
-        rewardModal.style.width = '100%';
-        rewardModal.style.height = '100%';
-        rewardModal.style.background = 'rgba(0, 0, 0, 0.7)';
-        rewardModal.style.display = 'flex';
-        rewardModal.style.alignItems = 'center';
-        rewardModal.style.justifyContent = 'center';
-        rewardModal.style.zIndex = '3000';
-        rewardModal.style.animation = 'fade-in 0.5s ease-out';
+    showRewardLetter(gameType) {
+        // Create overlay
+        const overlay = document.createElement('div');
+        overlay.style.position = 'fixed';
+        overlay.style.top = '0';
+        overlay.style.left = '0';
+        overlay.style.width = '100%';
+        overlay.style.height = '100%';
+        overlay.style.background = 'rgba(0, 0, 0, 0.8)';
+        overlay.style.display = 'flex';
+        overlay.style.alignItems = 'center';
+        overlay.style.justifyContent = 'center';
+        overlay.style.zIndex = '4000';
+        overlay.style.animation = 'fade-in 0.5s ease-out';
         
-        // Reward content
-        const rewardContent = document.createElement('div');
-        rewardContent.style.background = 'linear-gradient(135deg, #ff77b7, #ffb6d9)';
-        rewardContent.style.borderRadius = '20px';
-        rewardContent.style.padding = '50px';
-        rewardContent.style.maxWidth = '600px';
-        rewardContent.style.width = '90%';
-        rewardContent.style.maxHeight = '80vh';
-        rewardContent.style.overflow = 'auto';
-        rewardContent.style.boxShadow = '0 20px 60px rgba(255, 77, 154, 0.5)';
-        rewardContent.style.textAlign = 'center';
-        rewardContent.style.animation = 'message-appear 0.6s ease-out';
+        // Congratulations container
+        const congrats = document.createElement('div');
+        congrats.className = 'reward-congrats';
+        congrats.style.textAlign = 'center';
+        congrats.style.color = '#fff';
+        congrats.style.animation = 'bounce-in 0.6s ease-out';
         
-        // Title
-        const titleEl = document.createElement('h2');
-        titleEl.textContent = title;
-        titleEl.style.color = '#fff';
-        titleEl.style.fontSize = '2.5rem';
-        titleEl.style.marginBottom = '20px';
-        titleEl.style.textShadow = '0 2px 10px rgba(0, 0, 0, 0.2)';
+        // Congratulations text
+        const congratsText = document.createElement('h1');
+        congratsText.textContent = '🎉 Yay! You Won! 🎉';
+        congratsText.style.fontSize = '3rem';
+        congratsText.style.marginBottom = '30px';
+        congratsText.style.textShadow = '0 4px 20px rgba(0, 0, 0, 0.5)';
         
-        // Message
-        const messageEl = document.createElement('p');
-        messageEl.textContent = message;
-        messageEl.style.color = '#fff';
-        messageEl.style.fontSize = '1.1rem';
-        messageEl.style.lineHeight = '1.8';
-        messageEl.style.marginBottom = '30px';
-        messageEl.style.textShadow = '0 1px 5px rgba(0, 0, 0, 0.1)';
+        const rewardText = document.createElement('p');
+        rewardText.textContent = 'You got a reward! Open it →';
+        rewardText.style.fontSize = '1.5rem';
+        rewardText.style.marginBottom = '50px';
+        rewardText.style.opacity = '0.9';
+        
+        // Envelope (clickable)
+        const envelope = document.createElement('div');
+        envelope.className = 'reward-envelope';
+        envelope.style.cursor = 'pointer';
+        envelope.style.transition = 'all 0.3s ease';
+        
+        const envelopeInner = document.createElement('div');
+        envelopeInner.style.width = '300px';
+        envelopeInner.style.height = '200px';
+        envelopeInner.style.background = 'linear-gradient(135deg, #ff77b7, #ffb6d9)';
+        envelopeInner.style.borderRadius = '10px';
+        envelopeInner.style.display = 'flex';
+        envelopeInner.style.alignItems = 'center';
+        envelopeInner.style.justifyContent = 'center';
+        envelopeInner.style.fontSize = '3rem';
+        envelopeInner.style.boxShadow = '0 10px 40px rgba(255, 77, 154, 0.5)';
+        envelopeInner.textContent = '💌';
+        
+        envelope.appendChild(envelopeInner);
+        
+        envelope.addEventListener('mouseover', () => {
+            envelope.style.transform = 'scale(1.05) rotateY(5deg)';
+        });
+        
+        envelope.addEventListener('mouseout', () => {
+            envelope.style.transform = 'scale(1)';
+        });
+        
+        congrats.appendChild(congratsText);
+        congrats.appendChild(rewardText);
+        congrats.appendChild(envelope);
+        
+        overlay.appendChild(congrats);
+        document.body.appendChild(overlay);
+        
+        // Open letter when envelope is clicked
+        envelope.addEventListener('click', () => {
+            overlay.style.animation = 'fade-out 0.5s ease-out forwards';
+            congrats.style.animation = 'bounce-out 0.5s ease-out forwards';
+            
+            setTimeout(() => {
+                overlay.remove();
+                this.showRewardLetterContent(gameType);
+            }, 500);
+        });
+    }
+    
+    showRewardLetterContent(gameType) {
+        // Get reward content based on game type
+        const rewards = {
+            'catch-hearts': {
+                title: '💗 My Speedster 💗',
+                message: `You caught all my hearts so quickly! That\'s exactly how fast you made me fall for you. Your speed, your energy, your quick thinking – everything about you makes my heart race. Thank you for always being so swift to make me smile. You\'re the fastest way to my heart! ♡`
+            },
+            'memory-match': {
+                title: '💕 Perfect Match 💕',
+                message: `Every pair you matched reminded me of how perfectly we match. Two hearts, one soul – that\'s what we are. Finding matching pairs was like finding you... the perfect fit for my heart. Thank you for being my perfect match in every way. You\'ll always be my matching heart! ♡`
+            },
+            'hidden-heart': {
+                title: '🌸 My Hidden Treasure 🌸',
+                message: `You found the hidden heart just like you found your way into my heart. Among all the flowers in my garden of life, you\'re the only heart that truly matters. Finding you was like finding the most precious treasure. You\'ll always be my hidden treasure, my secret garden, my everything. ♡`
+            }
+        };
+        
+        const reward = rewards[gameType] || rewards['catch-hearts'];
+        
+        // Create letter modal
+        const letterModal = document.createElement('div');
+        letterModal.style.position = 'fixed';
+        letterModal.style.top = '0';
+        letterModal.style.left = '0';
+        letterModal.style.width = '100%';
+        letterModal.style.height = '100%';
+        letterModal.style.background = 'rgba(0, 0, 0, 0.7)';
+        letterModal.style.display = 'flex';
+        letterModal.style.alignItems = 'center';
+        letterModal.style.justifyContent = 'center';
+        letterModal.style.zIndex = '4000';
+        letterModal.style.animation = 'fade-in 0.5s ease-out';
+        
+        // Letter content
+        const letterContent = document.createElement('div');
+        letterContent.style.background = 'linear-gradient(135deg, #fff, #fff0f7)';
+        letterContent.style.borderRadius = '15px';
+        letterContent.style.padding = '60px';
+        letterContent.style.maxWidth = '700px';
+        letterContent.style.width = '90%';
+        letterContent.style.maxHeight = '80vh';
+        letterContent.style.overflow = 'auto';
+        letterContent.style.boxShadow = '0 20px 60px rgba(255, 77, 154, 0.4)';
+        letterContent.style.position = 'relative';
+        letterContent.style.animation = 'letter-appear 0.8s ease-out';
+        
+        // Letter title
+        const letterTitle = document.createElement('h2');
+        letterTitle.textContent = reward.title;
+        letterTitle.style.color = '#ff4f9a';
+        letterTitle.style.fontSize = '2rem';
+        letterTitle.style.marginBottom = '30px';
+        letterTitle.style.textAlign = 'center';
+        
+        // Letter message
+        const letterMessage = document.createElement('p');
+        letterMessage.textContent = reward.message;
+        letterMessage.style.color = '#220914';
+        letterMessage.style.fontSize = '1.1rem';
+        letterMessage.style.lineHeight = '1.9';
+        letterMessage.style.marginBottom = '30px';
+        letterMessage.style.fontStyle = 'italic';
+        
+        // Signature
+        const signature = document.createElement('p');
+        signature.textContent = 'Forever yours, Saksham ♡';
+        signature.style.color = '#d84f8d';
+        signature.style.fontSize = '1.2rem';
+        signature.style.textAlign = 'right';
+        signature.style.marginTop = '40px';
+        signature.style.fontStyle = 'italic';
         
         // Close button
         const closeBtn = document.createElement('button');
-        closeBtn.textContent = '✨ Continue ✨';
-        closeBtn.style.background = '#fff';
-        closeBtn.style.color = '#ff4f9a';
+        closeBtn.textContent = '✨ Close ✨';
+        closeBtn.style.position = 'absolute';
+        closeBtn.style.top = '20px';
+        closeBtn.style.right = '20px';
+        closeBtn.style.background = '#ff4f9a';
+        closeBtn.style.color = '#fff';
         closeBtn.style.border = 'none';
-        closeBtn.style.padding = '15px 40px';
-        closeBtn.style.fontSize = '1rem';
-        closeBtn.style.fontWeight = '700';
+        closeBtn.style.padding = '10px 20px';
         closeBtn.style.borderRadius = '50px';
         closeBtn.style.cursor = 'pointer';
+        closeBtn.style.fontSize = '0.9rem';
         closeBtn.style.transition = 'all 0.3s ease';
-        closeBtn.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.2)';
         
         closeBtn.addEventListener('mouseover', () => {
             closeBtn.style.transform = 'scale(1.05)';
@@ -123,17 +232,20 @@ class GameManager {
         });
         
         closeBtn.addEventListener('click', () => {
-            rewardModal.style.animation = 'fade-out 0.5s ease-out forwards';
+            letterModal.style.animation = 'fade-out 0.5s ease-out forwards';
+            letterContent.style.animation = 'letter-disappear 0.5s ease-out forwards';
+            
             setTimeout(() => {
-                rewardModal.remove();
+                letterModal.remove();
             }, 500);
         });
         
-        rewardContent.appendChild(titleEl);
-        rewardContent.appendChild(messageEl);
-        rewardContent.appendChild(closeBtn);
-        rewardModal.appendChild(rewardContent);
-        document.body.appendChild(rewardModal);
+        letterContent.appendChild(closeBtn);
+        letterContent.appendChild(letterTitle);
+        letterContent.appendChild(letterMessage);
+        letterContent.appendChild(signature);
+        letterModal.appendChild(letterContent);
+        document.body.appendChild(letterModal);
     }
 }
 
@@ -273,15 +385,12 @@ class CatchHeartsGame {
             this.resultDiv.classList.remove('hidden');
             
             // Show reward letter
-            const gameManager = window.gameManager;
-            if (gameManager) {
-                const rewardTitle = this.score >= this.targetScore ? '🎉 Congratulations! 🎉' : '💕 Nice Try! 💕';
-                const rewardMessage = this.score >= this.targetScore 
-                    ? 'You caught all my hearts! Just like how you caught my heart with your love. This game was all about how quick and active my love for you is. ♡'
-                    : `You caught ${this.score} hearts! You make my heart flutter like these hearts flutter around. Keep catching more moments with me! ♡`;
-                
+            if (this.score >= this.targetScore) {
                 setTimeout(() => {
-                    gameManager.showRewardLetter(rewardTitle, rewardMessage, 'catch-hearts');
+                    const gameManager = window.gameManager;
+                    if (gameManager) {
+                        gameManager.showRewardLetter('catch-hearts');
+                    }
                 }, 1000);
             }
         }, 500);
@@ -411,15 +520,12 @@ class MemoryMatchGame {
             this.resultDiv.classList.remove('hidden');
             
             // Show reward letter
-            const gameManager = window.gameManager;
-            if (gameManager) {
-                const rewardTitle = '🧩 Perfect Match! 🧩';
-                const rewardMessage = `You matched all pairs in ${this.moves} moves! Our hearts are a perfect match too. Every moment with you feels like finding the perfect pair. Thank you for being my perfect match! ♡`;
-                
-                setTimeout(() => {
-                    gameManager.showRewardLetter(rewardTitle, rewardMessage, 'memory-match');
-                }, 1000);
-            }
+            setTimeout(() => {
+                const gameManager = window.gameManager;
+                if (gameManager) {
+                    gameManager.showRewardLetter('memory-match');
+                }
+            }, 1000);
         }, 500);
     }
     
@@ -516,15 +622,12 @@ class HiddenHeartGame {
             this.resultDiv.classList.remove('hidden');
             
             // Show reward letter
-            const gameManager = window.gameManager;
-            if (gameManager) {
-                const rewardTitle = '💕 You Found My Heart! 💕';
-                const rewardMessage = 'Among all the flowers in my garden of life, you\'re the only heart that matters. Finding you was like finding the most precious treasure. You\'ll always be my hidden heart. ♡';
-                
-                setTimeout(() => {
-                    gameManager.showRewardLetter(rewardTitle, rewardMessage, 'hidden-heart');
-                }, 1000);
-            }
+            setTimeout(() => {
+                const gameManager = window.gameManager;
+                if (gameManager) {
+                    gameManager.showRewardLetter('hidden-heart');
+                }
+            }, 1000);
         }, 800);
     }
     
@@ -599,6 +702,50 @@ gardenStyle.textContent = `
         100% {
             transform: scale(1.3);
             filter: drop-shadow(0 0 20px #ff4f9a);
+        }
+    }
+    
+    @keyframes bounce-in {
+        0% {
+            opacity: 0;
+            transform: scale(0.8) translateY(30px);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+    
+    @keyframes bounce-out {
+        0% {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+        100% {
+            opacity: 0;
+            transform: scale(0.8) translateY(30px);
+        }
+    }
+    
+    @keyframes letter-appear {
+        0% {
+            opacity: 0;
+            transform: scale(0.9) rotateX(-10deg);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1) rotateX(0deg);
+        }
+    }
+    
+    @keyframes letter-disappear {
+        0% {
+            opacity: 1;
+            transform: scale(1) rotateX(0deg);
+        }
+        100% {
+            opacity: 0;
+            transform: scale(0.9) rotateX(-10deg);
         }
     }
 `;
