@@ -61,8 +61,8 @@ The emotional climax featuring:
 
 1. Clone or download this repository:
 ```bash
-git clone https://github.com/yashicalovesme/anniversary-website.git
-cd anniversary-website
+git clone https://github.com/yashicalovesme/moments.git
+cd moments
 ```
 
 2. Open `index.html` in your web browser - no server required!
@@ -70,7 +70,7 @@ cd anniversary-website
 ### File Structure
 
 ```
-anniversary-website/
+moments/
 ├── index.html           # Main HTML structure
 ├── css/
 │   └── style.css        # All styling and animations
