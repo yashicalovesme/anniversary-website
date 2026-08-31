@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saksham ♡ Yashica - 1 Month Anniversary</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Opening Screen -->
+    <section id="opening-screen" class="opening-screen">
+        <div class="opening-content">
+            <div class="anniversary-text">
+                <div class="text-line line-1">Happy 1 Month</div>
+                <div class="text-line line-2">Anniversary</div>
+                <div class="text-line line-3">Yashica <span class="heart-emoji">♡</span></div>
+                <div class="text-line line-4">Saksham × Yashica</div>
+                <div class="text-line line-5">01 September 2026 • 12:20 AM</div>
+            </div>
+            
+            <div class="flower-container">
+                <div id="hydrangeas" class="hydrangeas"></div>
+            </div>
+            
+            <button id="enter-button" class="enter-button">
+                <span>Enter Our Little World ♡</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Website -->
+    <div id="main-website" class="main-website hidden">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">Saksham ♡ Yashica</div>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#our-month" class="nav-link">Our Month</a></li>
+                    <li><a href="#memories" class="nav-link">Memories</a></li>
+                    <li><a href="#games" class="nav-link">Games</a></li>
+                    <li><a href="#letter" class="nav-link">Letter</a></li>
+                    <li><a href="#final" class="nav-link">Final Reveal</a></li>
+                </ul>
+            </div>
+            <button id="music-button" class="music-button" title="Toggle Music">
+                <span class="music-icon">🎵</span>
+            </button>
+        </nav>
+
+        <!-- Our First Month Section -->
+        <section id="our-month" class="section our-month-section">
+            <div class="container">
+                <h2>Our First Month</h2>
+                <div class="timeline">
+                    <div class="timeline-item" data-milestone="0">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>The Beginning</h3>
+                            <p>Where everything started.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-milestone="1">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>The First Few Days</h3>
+                            <p>Getting to know each other a little more.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-milestone="2">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>The Random Moments</h3>
+                            <p>The conversations, jokes and tiny memories.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-milestone="3">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>The Little Things</h3>
+                            <p>The small moments that became special.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-milestone="4">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>One Month</h3>
+                            <p>And somehow, here we are.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memories / Scrapbook Section -->
+        <section id="memories" class="section memories-section">
+            <div class="container">
+                <h2>Little Pieces of Us</h2>
+                <div class="scrapbook">
+                    <div class="photo-item" data-photo="0">
+                        <div class="photo-wrapper">
+                            <img src="assets/photos/placeholder.png" alt="Memory 1" class="photo">
+                            <div class="photo-caption">That moment ♡</div>
+                        </div>
+                    </div>
+                    <div class="photo-item" data-photo="1">
+                        <div class="photo-wrapper">
+                            <img src="assets/photos/placeholder.png" alt="Memory 2" class="photo">
+                            <div class="photo-caption">One of my favorites</div>
+                        </div>
+                    </div>
+                    <div class="photo-item" data-photo="2">
+                        <div class="photo-wrapper">
+                            <img src="assets/photos/placeholder.png" alt="Memory 3" class="photo">
+                            <div class="photo-caption">Still makes me smile</div>
+                        </div>
+                    </div>
+                    <div class="photo-item" data-photo="3">
+                        <div class="photo-wrapper">
+                            <img src="assets/photos/placeholder.png" alt="Memory 4" class="photo">
+                            <div class="photo-caption">A tiny memory</div>
+                        </div>
+                    </div>
+                    <div class="photo-item" data-photo="4">
+                        <div class="photo-wrapper">
+                            <img src="assets/photos/placeholder.png" alt="Memory 5" class="photo">
+                            <div class="photo-caption">This one :)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="section games-section">
+            <div class="container">
+                <h2>Little Games</h2>
+                
+                <!-- Game 1: Catch the Hearts -->
+                <div class="game-card" id="game-catch-hearts">
+                    <h3>Catch the Hearts</h3>
+                    <p>Catch 10 hearts before time runs out.</p>
+                    <button class="game-start-button" data-game="catch-hearts">Play</button>
+                </div>
+
+                <!-- Game 2: Memory Match -->
+                <div class="game-card" id="game-memory-match">
+                    <h3>Memory Match</h3>
+                    <p>Find all matching pairs.</p>
+                    <button class="game-start-button" data-game="memory-match">Play</button>
+                </div>
+
+                <!-- Game 3: Find the Hidden Heart -->
+                <div class="game-card" id="game-hidden-heart">
+                    <h3>There's Something Hidden Here...</h3>
+                    <p>Find the hidden heart in the garden.</p>
+                    <button class="game-start-button" data-game="hidden-heart">Explore</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Modals -->
+        <div id="game-modal" class="game-modal hidden">
+            <div class="game-modal-content">
+                <button class="close-modal">&times;</button>
+                
+                <!-- Catch Hearts Game -->
+                <div id="catch-hearts-game" class="game-content hidden">
+                    <h2>Catch the Hearts</h2>
+                    <div class="game-stats">
+                        <div class="stat">Score: <span id="catch-score">0</span>/10</div>
+                        <div class="stat">Time: <span id="catch-time">30</span>s</div>
+                    </div>
+                    <div id="catch-container" class="game-container"></div>
+                    <div id="catch-result" class="game-result hidden">
+                        <h3>You caught them all! 💗</h3>
+                        <p>Somehow, you still caught my heart first.</p>
+                    </div>
+                </div>
+
+                <!-- Memory Match Game -->
+                <div id="memory-match-game" class="game-content hidden">
+                    <h2>Memory Match</h2>
+                    <div class="game-stats">
+                        <div class="stat">Moves: <span id="memory-moves">0</span></div>
+                        <div class="stat">Matched: <span id="memory-matched">0</span>/8</div>
+                    </div>
+                    <div id="memory-container" class="game-container memory-grid"></div>
+                    <div id="memory-result" class="game-result hidden">
+                        <h3>Perfect Match! ♡</h3>
+                        <p>Maybe we're getting pretty good at this.</p>
+                    </div>
+                </div>
+
+                <!-- Hidden Heart Game -->
+                <div id="hidden-heart-game" class="game-content hidden">
+                    <h2>There's Something Hidden Here...</h2>
+                    <div id="garden-container" class="game-container"></div>
+                    <div id="hidden-heart-result" class="game-result hidden">
+                        <h3>You found it!</h3>
+                        <p>Just like you found a very special place in my life. ♡</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden Secret Hydrangea -->
+        <div id="secret-hydrangea" class="secret-hydrangea" title="Secret"></div>
+
+        <!-- Letter Section -->
+        <section id="letter" class="section letter-section">
+            <div class="container">
+                <h2>One Last Thing...</h2>
+                <div class="envelope-wrapper">
+                    <div id="envelope" class="envelope">
+                        <div class="envelope-front">
+                            <div class="envelope-text">Open me ♡</div>
+                        </div>
+                        <div class="envelope-back hidden"></div>
+                    </div>
+                    <div id="letter-content" class="letter-content hidden">
+                        <div class="letter-paper">
+                            <h3>Dear Yashica,</h3>
+                            <p>One month has passed, and it feels like just yesterday we were starting this beautiful journey together. Every moment with you has been a treasure—from the quiet conversations to the silly jokes, from the random moments to the little things that have become so special.</p>
+                            <p>You've brought so much light and joy into my life. The way you smile, the way you laugh, the way you make everything feel like home—it's all become my favorite part of every day.</p>
+                            <p>I'm so grateful for you, for us, and for this incredible month we've shared. I can't wait to create so many more beautiful memories with you.</p>
+                            <p>Here's to one month down, and a lifetime of moments like these.</p>
+                            <p>With all my love,</p>
+                            <p class="signature">Saksham ♡</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Reveal Section -->
+        <section id="final" class="section final-section">
+            <div class="final-container">
+                <canvas id="particle-heart-canvas"></canvas>
+                <div class="final-content">
+                    <div class="final-text final-line-1">One month down...</div>
+                    <div class="final-text final-line-2">...and so many more memories to make.</div>
+                    <div class="final-text final-line-3">Happy 1 Month, Yashica ♡</div>
+                    <div class="final-text final-line-4">— Saksham</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Hidden audio element for music -->
+    <audio id="background-music" loop>
+        <source src="assets/music/anniversary.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="js/particles.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
