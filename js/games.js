@@ -53,6 +53,88 @@ class GameManager {
             this.currentGame = null;
         }
     }
+    
+    showRewardLetter(title, message, gameType) {
+        // Create reward modal
+        const rewardModal = document.createElement('div');
+        rewardModal.className = 'reward-modal';
+        rewardModal.style.position = 'fixed';
+        rewardModal.style.top = '0';
+        rewardModal.style.left = '0';
+        rewardModal.style.width = '100%';
+        rewardModal.style.height = '100%';
+        rewardModal.style.background = 'rgba(0, 0, 0, 0.7)';
+        rewardModal.style.display = 'flex';
+        rewardModal.style.alignItems = 'center';
+        rewardModal.style.justifyContent = 'center';
+        rewardModal.style.zIndex = '3000';
+        rewardModal.style.animation = 'fade-in 0.5s ease-out';
+        
+        // Reward content
+        const rewardContent = document.createElement('div');
+        rewardContent.style.background = 'linear-gradient(135deg, #ff77b7, #ffb6d9)';
+        rewardContent.style.borderRadius = '20px';
+        rewardContent.style.padding = '50px';
+        rewardContent.style.maxWidth = '600px';
+        rewardContent.style.width = '90%';
+        rewardContent.style.maxHeight = '80vh';
+        rewardContent.style.overflow = 'auto';
+        rewardContent.style.boxShadow = '0 20px 60px rgba(255, 77, 154, 0.5)';
+        rewardContent.style.textAlign = 'center';
+        rewardContent.style.animation = 'message-appear 0.6s ease-out';
+        
+        // Title
+        const titleEl = document.createElement('h2');
+        titleEl.textContent = title;
+        titleEl.style.color = '#fff';
+        titleEl.style.fontSize = '2.5rem';
+        titleEl.style.marginBottom = '20px';
+        titleEl.style.textShadow = '0 2px 10px rgba(0, 0, 0, 0.2)';
+        
+        // Message
+        const messageEl = document.createElement('p');
+        messageEl.textContent = message;
+        messageEl.style.color = '#fff';
+        messageEl.style.fontSize = '1.1rem';
+        messageEl.style.lineHeight = '1.8';
+        messageEl.style.marginBottom = '30px';
+        messageEl.style.textShadow = '0 1px 5px rgba(0, 0, 0, 0.1)';
+        
+        // Close button
+        const closeBtn = document.createElement('button');
+        closeBtn.textContent = '✨ Continue ✨';
+        closeBtn.style.background = '#fff';
+        closeBtn.style.color = '#ff4f9a';
+        closeBtn.style.border = 'none';
+        closeBtn.style.padding = '15px 40px';
+        closeBtn.style.fontSize = '1rem';
+        closeBtn.style.fontWeight = '700';
+        closeBtn.style.borderRadius = '50px';
+        closeBtn.style.cursor = 'pointer';
+        closeBtn.style.transition = 'all 0.3s ease';
+        closeBtn.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.2)';
+        
+        closeBtn.addEventListener('mouseover', () => {
+            closeBtn.style.transform = 'scale(1.05)';
+        });
+        
+        closeBtn.addEventListener('mouseout', () => {
+            closeBtn.style.transform = 'scale(1)';
+        });
+        
+        closeBtn.addEventListener('click', () => {
+            rewardModal.style.animation = 'fade-out 0.5s ease-out forwards';
+            setTimeout(() => {
+                rewardModal.remove();
+            }, 500);
+        });
+        
+        rewardContent.appendChild(titleEl);
+        rewardContent.appendChild(messageEl);
+        rewardContent.appendChild(closeBtn);
+        rewardModal.appendChild(rewardContent);
+        document.body.appendChild(rewardModal);
+    }
 }
 
 // ===================================
@@ -189,6 +271,19 @@ class CatchHeartsGame {
         
         setTimeout(() => {
             this.resultDiv.classList.remove('hidden');
+            
+            // Show reward letter
+            const gameManager = window.gameManager;
+            if (gameManager) {
+                const rewardTitle = this.score >= this.targetScore ? '🎉 Congratulations! 🎉' : '💕 Nice Try! 💕';
+                const rewardMessage = this.score >= this.targetScore 
+                    ? 'You caught all my hearts! Just like how you caught my heart with your love. This game was all about how quick and active my love for you is. ♡'
+                    : `You caught ${this.score} hearts! You make my heart flutter like these hearts flutter around. Keep catching more moments with me! ♡`;
+                
+                setTimeout(() => {
+                    gameManager.showRewardLetter(rewardTitle, rewardMessage, 'catch-hearts');
+                }, 1000);
+            }
         }, 500);
     }
     
@@ -314,6 +409,17 @@ class MemoryMatchGame {
         
         setTimeout(() => {
             this.resultDiv.classList.remove('hidden');
+            
+            // Show reward letter
+            const gameManager = window.gameManager;
+            if (gameManager) {
+                const rewardTitle = '🧩 Perfect Match! 🧩';
+                const rewardMessage = `You matched all pairs in ${this.moves} moves! Our hearts are a perfect match too. Every moment with you feels like finding the perfect pair. Thank you for being my perfect match! ♡`;
+                
+                setTimeout(() => {
+                    gameManager.showRewardLetter(rewardTitle, rewardMessage, 'memory-match');
+                }, 1000);
+            }
         }, 500);
     }
     
@@ -408,6 +514,17 @@ class HiddenHeartGame {
         
         setTimeout(() => {
             this.resultDiv.classList.remove('hidden');
+            
+            // Show reward letter
+            const gameManager = window.gameManager;
+            if (gameManager) {
+                const rewardTitle = '💕 You Found My Heart! 💕';
+                const rewardMessage = 'Among all the flowers in my garden of life, you\'re the only heart that matters. Finding you was like finding the most precious treasure. You\'ll always be my hidden heart. ♡';
+                
+                setTimeout(() => {
+                    gameManager.showRewardLetter(rewardTitle, rewardMessage, 'hidden-heart');
+                }, 1000);
+            }
         }, 800);
     }
     
