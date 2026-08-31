@@ -136,18 +136,16 @@ class AnniversaryWebsite {
         // Create petal burst
         this.createEnterBurst();
         
-        // Transition to main website
+        // Transition to main website - add fade-out class instead of opacity
         setTimeout(() => {
-            this.openingScreen.style.opacity = '0';
-            this.openingScreen.style.pointerEvents = 'none';
-            this.mainWebsite.classList.remove('hidden');
+            this.openingScreen.classList.add('fade-out');
             
             // Initialize particle heart when reaching final section
             this.setupFinalSection();
             
             // Scroll to top
             window.scrollTo(0, 0);
-        }, 1000);
+        }, 500);
     }
     
     createEnterBurst() {
